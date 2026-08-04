@@ -4,6 +4,8 @@
 lazy val root = (project in file("."))
   .settings(
     name := "h8io",
+    // Nothing here is compiled; this only keeps sbt-scalafmt from falling back to a default and warning about it.
+    scalaVersion := "2.12.21",
     Test / Keys.test := {
       val _ = (Test / g8Test).toTask("").value
     },

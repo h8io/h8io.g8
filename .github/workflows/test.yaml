@@ -1,0 +1,19 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    secrets: inherit
+    uses: h8io/gha/.github/workflows/test.yaml@v6
+    with:
+      java-version: 17
+      timeout-minutes: 20
+      publish-scoverage-summary: false
